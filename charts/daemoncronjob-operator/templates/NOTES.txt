@@ -1,0 +1,11 @@
+1) Prerequisites: MetaController must be installed in the cluster (see README). E2E script downloads a pinned upstream release manifest.
+
+2) Verify CRDs and controller:
+     kubectl get crd daemoncronjobs.daemoncronjob.io
+     kubectl get compositecontroller {{ .Values.compositeController.name }}
+
+3) Webhook service (inside cluster DNS):
+{{ include "daemoncronjob-operator.webhookFQDN" . }}
+
+4) Try a sample DaemonCronJob (see manifests/samples/ in the git repo).
+

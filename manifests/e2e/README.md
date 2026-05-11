@@ -1,0 +1,1 @@
+[`overlap-include-exclude.yaml`](overlap-include-exclude.yaml) is applied by [`scripts/e2e/run.sh`](../../scripts/e2e/run.sh) to assert **exclude overrides include** when the same grouping value appears in both lists.

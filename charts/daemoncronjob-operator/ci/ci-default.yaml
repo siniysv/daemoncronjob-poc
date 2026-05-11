@@ -1,0 +1,6 @@
+# Used by `make helm-chart-test` (helm template smoke). Not a full cluster install.
+compositeController:
+  resyncPeriodSeconds: 60
+  syncWebhookTimeout: 90s
+webhook:
+  nodeInformerResync: "5m"

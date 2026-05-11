@@ -1,0 +1,4 @@
+/sync-webhook
+/sync-webhook-test
+*.exe
+.DS_Store

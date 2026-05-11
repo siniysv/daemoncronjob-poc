@@ -1,0 +1,30 @@
+# include + exclude both mention eu-west; exclude wins, so no eu-west child is created
+apiVersion: daemoncronjob.io/v1alpha1
+kind: DaemonCronJob
+metadata:
+  name: overlap-test
+  namespace: daemoncronjob-system
+spec:
+  cronJob:
+    schedule: "@yearly"
+    suspend: true
+    concurrencyPolicy: Forbid
+    jobTemplate:
+      spec:
+        template:
+          spec:
+            restartPolicy: OnFailure
+            containers:
+              - name: noop
+                image: busybox:1.36
+                command: ["true"]
+  targetNodes:
+    groupByLabel: region
+    selector:
+      matchLabels:
+        role: worker
+    includeValues:
+      - us-east
+      - eu-west
+    excludeValues:
+      - eu-west

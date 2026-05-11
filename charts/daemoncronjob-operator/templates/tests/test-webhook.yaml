@@ -1,0 +1,26 @@
+{{- if .Values.webhook.test.enabled }}
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "daemoncronjob-operator.fullname" . }}-test-webhook
+  namespace: {{ include "daemoncronjob-operator.namespace" . }}
+  labels:
+    {{- include "daemoncronjob-operator.labels" . | nindent 4 }}
+    app.kubernetes.io/component: test
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  activeDeadlineSeconds: 120
+  containers:
+    - name: probe
+      image: {{ .Values.webhook.test.image | quote }}
+      imagePullPolicy: IfNotPresent
+      command:
+        - wget
+        - -qO-
+        - -T
+        - "{{ int .Values.webhook.test.httpTimeoutSeconds }}"
+        - http://{{ include "daemoncronjob-operator.fullname" . }}-webhook.{{ include "daemoncronjob-operator.namespace" . }}.svc.cluster.local:{{ int .Values.webhook.port }}/readyz
+{{- end }}

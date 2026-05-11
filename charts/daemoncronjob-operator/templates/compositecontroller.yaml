@@ -1,0 +1,26 @@
+apiVersion: metacontroller.k8s.io/v1alpha1
+kind: CompositeController
+metadata:
+  name: {{ .Values.compositeController.name }}
+  labels:
+    {{- include "daemoncronjob-operator.labels" . | nindent 4 }}
+spec:
+  generateSelector: true
+  resyncPeriodSeconds: {{ .Values.compositeController.resyncPeriodSeconds | int }}
+  parentResource:
+    apiVersion: daemoncronjob.io/v1alpha1
+    resource: daemoncronjobs
+  childResources:
+    - apiVersion: batch/v1
+      resource: cronjobs
+      updateStrategy:
+        method: InPlace
+  hooks:
+    sync:
+      webhook:
+        url: {{ include "daemoncronjob-operator.webhookFQDN" . | quote }}
+        timeout: {{ include "daemoncronjob-operator.compositeWebhookTimeout" . | quote }}
+    finalize:
+      webhook:
+        url: {{ include "daemoncronjob-operator.webhookFQDN" . | quote }}
+        timeout: {{ include "daemoncronjob-operator.compositeWebhookTimeout" . | quote }}

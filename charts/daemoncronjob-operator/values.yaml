@@ -1,0 +1,36 @@
+replicaCount: 1
+
+image:
+  repository: daemoncronjob/sync-webhook
+  pullPolicy: IfNotPresent
+  tag: "0.1.0"
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
+
+webhook:
+  port: 8080
+  path: /sync
+  nodeInformerResync: "10m"
+  test:
+    enabled: true
+    image: busybox:1.36
+    httpTimeoutSeconds: 5
+
+service:
+  type: ClusterIP
+
+rbac:
+  create: true
+
+compositeController:
+  name: daemoncronjob
+  resyncPeriodSeconds: 45
+  syncWebhookTimeout: 45s
+
+nameOverride: ""
+fullnameOverride: ""
